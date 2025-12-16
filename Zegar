@@ -1,0 +1,21 @@
+dimport { useState, useEffect } from "react";
+
+function Zegar() {
+  const [time, setTime] = useState(new Date());
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTime(new Date());
+    }, 1000);
+
+    return () => clearInterval(interval); // cleanup
+  }, []);
+
+  return (
+    <div>
+      {time.toLocaleTimeString()}
+    </div>
+  );
+}
+
+export default Zegar;
